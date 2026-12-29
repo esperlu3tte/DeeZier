@@ -1,6 +1,6 @@
 # GitHub Actions CI/CD Workflows
 
-This directory contains GitHub Actions workflows for automated testing, building, and releasing DeeZy.
+This directory contains GitHub Actions workflows for automated testing, building, and releasing DeeZier.
 
 ## Workflows
 
@@ -82,11 +82,11 @@ To test builds without creating a release:
 
 When a release is created, the following ZIP archives are automatically generated:
 
-- `deezy-linux-x64.zip` - Contains `deezy` Linux executable
-- `deezy-macos-x64.zip` - Contains `deezy` macOS executable
-- `deezy-windows-x64.exe.zip` - Contains `deezy.exe` Windows executable
+- `deezier-linux-x64.zip` - Contains `deezier` Linux executable
+- `deezier-macos-x64.zip` - Contains `deezier` macOS executable
+- `deezier-windows-x64.exe.zip` - Contains `deezier.exe` Windows executable
 
-Each ZIP file contains the executable with its proper name (`deezy` or `deezy.exe`), making it easy for users to extract and use directly.
+Each ZIP file contains the executable with its proper name (`deezier` or `deezier.exe`), making it easy for users to extract and use directly.
 
 ## Requirements
 
@@ -110,10 +110,10 @@ Each ZIP file contains the executable with its proper name (`deezy` or `deezy.ex
 
 ## Version Management
 
-DeeZy uses **pyproject.toml as the single source of truth** for version information:
+DeeZier uses **pyproject.toml as the single source of truth** for version information:
 
 - **pyproject.toml**: Contains the authoritative version
-- **deezy/cli/\_\_init\_\_.py**: Holds `__version__`, kept in step with pyproject.toml by `tests/test_version_consistency.py`
+- **deezier/cli/\_\_init\_\_.py**: Holds `__version__`, kept in step with pyproject.toml by `tests/test_version_consistency.py`
 - **version.py**: Helper script for updating versions and creating releases
 
 This approach eliminates version synchronization issues between multiple files.

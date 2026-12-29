@@ -3,15 +3,15 @@
 Find files
 
 ```bash
-deezy find "**/*.mkv"
-deezy find -n "**/*.mkv"
+deezier find "**/*.mkv"
+deezier find -n "**/*.mkv"
 ```
 
 Analyze streams
 
 ```bash
-deezy info input.mkv
-deezy info *.mkv
+deezier info input.mkv
+deezier info *.mkv
 ```
 
 Track numbering in `info` maps to audio track selection behavior.

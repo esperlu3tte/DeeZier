@@ -1,8 +1,8 @@
 import threading
 import time
 
-from deezy.audio_encoders.dee.base import BaseDeeAudioEncoder
-from deezy.payloads.shared import ChannelBitrates
+from deezier.audio_encoders.dee.base import BaseDeeAudioEncoder
+from deezier.payloads.shared import ChannelBitrates
 from tests.utils.payload_helpers import generate_dummy_core_payload
 
 

@@ -1,7 +1,7 @@
-# deezy encode atmos
+# deezier encode atmos
 
 ```text {.scrollable-code-block}
-usage: DeeZy encode atmos [-h] [--ffmpeg FFMPEG] [--truehdd TRUEHDD]
+usage: DeeZier encode atmos [-h] [--ffmpeg FFMPEG] [--truehdd TRUEHDD]
                           [--dee DEE] [--track-index TRACK_INDEX]
                           [--delay DELAY] [--keep-temp] [--reuse-temp-files]
                           [--temp-dir TEMP_DIR] [--output OUTPUT]
@@ -65,13 +65,13 @@ options:
   --jitter-ms, JITTER_MS
        Maximum random jitter in milliseconds to apply before heavy phases (FFmpeg/DEE/truehdd). Helps avoid synchronization spikes when running parallel jobs. Default 0 (disabled).
   --allow-sleep
-       Allow the system to sleep while encoding. By default, DeeZy prevents automatic system sleep without keeping the display on.
+       Allow the system to sleep while encoding. By default, DeeZier prevents automatic system sleep without keeping the display on.
   --max-logs, N
        Maximum number of log files to keep in the working logs directory for this run. Overrides config value if provided. Use 0 to keep none.
   --max-batch-results, N
        Maximum number of batch-results JSON files to keep in the working batch-results directory for this run. Overrides config value if provided. Use 0 to keep none.
   --working-dir, WORKING_DIR
-       Directory to use for DeeZy working files (logs and batch-results). Overrides config/default. If not set, uses the workspace beside the executable.
+       Directory to use for DeeZier working files (logs and batch-results). Overrides config/default. If not set, uses the workspace beside the executable.
   --batch-summary-output
        Enable batch processing results summary (JSON format). Results will be saved to a 'batch-results' folder next to the executable by default.
   --batch-output-dir, BATCH_OUTPUT_DIR
@@ -123,11 +123,11 @@ options:
 - Encode a single file to Atmos (streaming mode):
 
 ```bash
-deezy encode atmos --atmos-mode streaming --bitrate 448 "C:\\media\\scene.wav"
+deezier encode atmos --atmos-mode streaming --bitrate 448 "C:\\media\\scene.wav"
 ```
 
 - Bluray Atmos with bed conformance and preview template:
 
 ```bash
-deezy encode atmos --atmos-mode bluray --bed-conform --output-preview "C:\\media\\disc_track.wav"
+deezier encode atmos --atmos-mode bluray --bed-conform --output-preview "C:\\media\\disc_track.wav"
 ```

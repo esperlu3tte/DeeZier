@@ -1,7 +1,7 @@
 # config
 
 ```text {.scrollable-code-block}
-usage: DeeZy config [-h] {generate,info,validate,list-presets} ...
+usage: DeeZier config [-h] {generate,info,validate,list-presets} ...
 
 positional arguments:
   {generate,info,validate,list-presets}
@@ -17,8 +17,13 @@ options:
 Examples
 
 ```bash
-deezy config generate
-deezy config info
-deezy config validate my-config.toml
-deezy config list-presets
+deezier config generate
+deezier config info
+deezier config validate my-config.toml
+deezier config list-presets
 ```
+
+DeeZier reads `deezier-conf.toml`. The DeeZy-era `deezy-conf.toml` is still
+accepted as a transitional alias — in the current folder, beside the
+executable, and in the old `deezy` user config folder — and loading one logs
+an info line pointing at the rename.

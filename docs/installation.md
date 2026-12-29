@@ -1,6 +1,6 @@
 # Installation
 
-DeeZy is distributed as a portable executable and via PyPI. Pick the option that fits your workflow.
+DeeZier is distributed as a portable executable and via PyPI. Pick the option that fits your workflow.
 
 Bundled vs Standalone
 
@@ -11,17 +11,17 @@ Options
 
 1. System PATH (recommended): Install or place `ffmpeg`, `dee` (Dolby Encoding Engine), and optionally `truehdd` on your system PATH.
 
-2. Portable structure: create an `apps` folder beside the DeeZy executable with the expected tools:
+2. Portable structure: create an `apps` folder beside the DeeZier executable with the expected tools:
 
 ```
-deezy.exe
+deezier.exe
 └── apps/
     ├── ffmpeg/ (ffmpeg.exe)
     ├── dee/ (dee.exe)
     └── truehdd/ (truehdd.exe)  # only for Atmos/AC-4 decoding
 ```
 
-DEE can be either of two layouts, and DeeZy picks the right one from what it finds:
+DEE can be either of two layouts, and DeeZier picks the right one from what it finds:
 
 - **Single `dee`** (`dee.exe`): the classic Dolby Encoding Engine. Everything is supported.
 - **Split encoders**: newer releases (including the copy bundled with Dolby Media Encoder) ship one executable per codec (`dee_ddp_encoder`, `dee_ddpjoc_encoder`, `dee_ac4ims_encoder`, ...) in a folder.
@@ -30,11 +30,11 @@ For the split layout, point `--dee` (or `dee` under `[dependencies]` in the conf
 
 ### Split encoder license
 
-The split encoders look for a `license.lic` beside themselves. If there isn't one, DeeZy looks for a Dolby Media Encoder license and passes it automatically (`dme_license.lic` beside the encoders, or `license.lic` in `%APPDATA%\Dolby Media Encoder`). Otherwise put your license in the encoder folder as `license.lic`. The encoders also need `libmediainfo.dll` beside them, so copy the whole folder rather than just the executables.
+The split encoders look for a `license.lic` beside themselves. If there isn't one, DeeZier looks for a Dolby Media Encoder license and passes it automatically (`dme_license.lic` beside the encoders, or `license.lic` in `%APPDATA%\Dolby Media Encoder`). Otherwise put your license in the encoder folder as `license.lic`. The encoders also need `libmediainfo.dll` beside them, so copy the whole folder rather than just the executables.
 
 ### Split vs. single `dee`
 
-Everything DeeZy offers works with both layouts except the items below. DeeZy never silently drops an option: where the split encoders can't do something it stops with a clear message, or (for the metering mode and `--ims-legacy-presentation`) says so in the log.
+Everything DeeZier offers works with both layouts except the items below. DeeZier never silently drops an option: where the split encoders can't do something it stops with a clear message, or (for the metering mode and `--ims-legacy-presentation`) says so in the log.
 
 | Option | Single `dee` | Split encoders |
 | --- | --- | --- |
@@ -52,12 +52,12 @@ Everything DeeZy offers works with both layouts except the items below. DeeZy ne
 
 The options marked "No" for the single `dee` stop with a message when used with it.
 
-Data rates also differ slightly, so DeeZy adjusts a requested rate to the nearest one the split encoder accepts (and says so): AC-4 takes 64, 96, 128, 144, 256 and 320 kbps, and streaming Atmos does not take 512 kbps.
+Data rates also differ slightly, so DeeZier adjusts a requested rate to the nearest one the split encoder accepts (and says so): AC-4 takes 64, 96, 128, 144, 256 and 320 kbps, and streaming Atmos does not take 512 kbps.
 
-3. Install via pipx (Python-based install to get the `deezy` CLI shim):
+3. Install via pipx (Python-based install to get the `deezier` CLI shim):
 
 ```powershell
-pipx install deezy
+pipx install deezier
 ```
 
 Development install (editable):

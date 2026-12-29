@@ -1,7 +1,7 @@
 # find
 
 ```text {.scrollable-code-block}
-usage: DeeZy find [-h] [-n] INPUT [INPUT ...]
+usage: DeeZier find [-h] [-n] INPUT [INPUT ...]
 
 positional arguments:
   INPUT       Input file paths or directories
@@ -14,8 +14,8 @@ options:
 Examples
 
 ```bash
-deezy find "**/*.mkv"
-deezy find -n "**/*.mkv"
+deezier find "**/*.mkv"
+deezier find -n "**/*.mkv"
 ```
 
 ## Examples
@@ -23,11 +23,11 @@ deezy find -n "**/*.mkv"
 - Find audio files in a folder (full paths):
 
 ```powershell
-deezy find "C:\\media\\album\\"
+deezier find "C:\\media\\album\\"
 ```
 
 - Only show filenames (no full path):
 
 ```powershell
-deezy find -n "C:\\media\\album\\"
+deezier find -n "C:\\media\\album\\"
 ```

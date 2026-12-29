@@ -5,7 +5,7 @@ from typing import Any, cast
 
 import pytest
 
-import deezy.cli.utils as utils
+import deezier.cli.utils as utils
 
 
 class DummyConfigManager:

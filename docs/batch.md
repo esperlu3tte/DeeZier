@@ -1,6 +1,6 @@
 # Batch & Retention
 
-When `--batch-summary-output` is enabled, DeeZy writes a JSON summary per batch containing `batch_info` and `results` array.
+When `--batch-summary-output` is enabled, DeeZier writes a JSON summary per batch containing `batch_info` and `results` array.
 
 `batch_info` includes: `timestamp`, `command`, `total_files`, `successful`, `failed`, `skipped`, `processing`, `total_duration_seconds`, `max_parallel`.
 

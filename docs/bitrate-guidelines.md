@@ -1,6 +1,6 @@
 # Bitrate Guidelines
 
-Summary of common defaults and accepted ranges (configurable via `deezy-conf.toml`):
+Summary of common defaults and accepted ranges (configurable via `deezier-conf.toml`):
 
 | Format | Layout           | Default   | Range     |
 | ------ | ---------------- | --------- | --------- |

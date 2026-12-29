@@ -3,8 +3,8 @@ import sys
 
 import pytest
 
-from deezy.exceptions import DependencyNotFoundError
-from deezy.utils.dependencies import FindDependencies
+from deezier.exceptions import DependencyNotFoundError
+from deezier.utils.dependencies import FindDependencies
 
 
 @pytest.fixture
@@ -18,7 +18,7 @@ def fake_tools(tmp_path, monkeypatch):
         tool.touch()
         made[name] = tool
     # keep anything already installed on PATH out of the result
-    monkeypatch.setattr("deezy.utils.dependencies.shutil.which", lambda _n: None)
+    monkeypatch.setattr("deezier.utils.dependencies.shutil.which", lambda _n: None)
     return finder, tmp_path, made
 
 
@@ -64,7 +64,7 @@ def test_override_may_name_a_tool_on_path(fake_tools, tmp_path, monkeypatch):
     resolved.parent.mkdir()
     resolved.touch()
     monkeypatch.setattr(
-        "deezy.utils.dependencies.shutil.which",
+        "deezier.utils.dependencies.shutil.which",
         lambda n: str(resolved) if Path(n).name == "dee" else None,
     )
 
@@ -94,7 +94,7 @@ class TestSplitDee:
     @pytest.fixture
     def split_tools(self, tmp_path, monkeypatch):
         finder = FindDependencies()
-        monkeypatch.setattr("deezy.utils.dependencies.shutil.which", lambda _n: None)
+        monkeypatch.setattr("deezier.utils.dependencies.shutil.which", lambda _n: None)
         # keep a Dolby Media Encoder install on this machine out of the result
         monkeypatch.delenv("ProgramFiles", raising=False)
 
@@ -135,7 +135,7 @@ class TestSplitDee:
         folder = make(base / "elsewhere")
         marker = folder / f"dee_ddp_encoder{finder.os_exe}"
         monkeypatch.setattr(
-            "deezy.utils.dependencies.shutil.which",
+            "deezier.utils.dependencies.shutil.which",
             lambda n: str(marker) if "dee_ddp_encoder" in n else None,
         )
 

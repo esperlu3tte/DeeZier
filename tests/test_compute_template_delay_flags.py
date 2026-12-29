@@ -3,8 +3,8 @@ from typing import cast
 
 from pymediainfo import Track
 
-from deezy.audio_encoders.dee.base import BaseDeeAudioEncoder
-from deezy.enums.shared import DeeDelay, DeeDelayModes
+from deezier.audio_encoders.dee.base import BaseDeeAudioEncoder
+from deezier.enums.shared import DeeDelay, DeeDelayModes
 
 
 class DummyEncoder(BaseDeeAudioEncoder):

@@ -1,7 +1,7 @@
-# deezy encode ac4
+# deezier encode ac4
 
 ```text {.scrollable-code-block}
-usage: DeeZy encode ac4 [-h] [--ffmpeg FFMPEG] [--truehdd TRUEHDD] [--dee DEE]
+usage: DeeZier encode ac4 [-h] [--ffmpeg FFMPEG] [--truehdd TRUEHDD] [--dee DEE]
                         [--track-index TRACK_INDEX] [--delay DELAY]
                         [--keep-temp] [--reuse-temp-files]
                         [--temp-dir TEMP_DIR] [--output OUTPUT]
@@ -61,13 +61,13 @@ options:
   --jitter-ms, JITTER_MS
        Maximum random jitter in milliseconds to apply before heavy phases (FFmpeg/DEE/truehdd). Helps avoid synchronization spikes when running parallel jobs. Default 0 (disabled).
   --allow-sleep
-       Allow the system to sleep while encoding. By default, DeeZy prevents automatic system sleep without keeping the display on.
+       Allow the system to sleep while encoding. By default, DeeZier prevents automatic system sleep without keeping the display on.
   --max-logs, N
        Maximum number of log files to keep in the working logs directory for this run. Overrides config value if provided. Use 0 to keep none.
   --max-batch-results, N
        Maximum number of batch-results JSON files to keep in the working batch-results directory for this run. Overrides config value if provided. Use 0 to keep none.
   --working-dir, WORKING_DIR
-       Directory to use for DeeZy working files (logs and batch-results). Overrides config/default. If not set, uses the workspace beside the executable.
+       Directory to use for DeeZier working files (logs and batch-results). Overrides config/default. If not set, uses the workspace beside the executable.
   --batch-summary-output
        Enable batch processing results summary (JSON format). Results will be saved to a 'batch-results' folder next to the executable by default.
   --batch-output-dir, BATCH_OUTPUT_DIR
@@ -115,11 +115,11 @@ options:
 - Encode AC-4 in streaming mode (basic):
 
 ```bash
-deezy encode ac4 --bitrate 384 "C:\\media\\song.wav"
+deezier encode ac4 --bitrate 384 "C:\\media\\song.wav"
 ```
 
 - Encode using preset options for AC-4 (if preset exists):
 
 ```bash
-deezy encode preset my-ac4-preset "C:\\media\\song.wav"
+deezier encode preset my-ac4-preset "C:\\media\\song.wav"
 ```

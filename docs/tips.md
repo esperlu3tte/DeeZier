@@ -1,8 +1,8 @@
 # Tips & Best Practices
 
-Short, practical guidance to get the most out of DeeZy.
+Short, practical guidance to get the most out of DeeZier.
 
-- Use presets for repeatable, shareable workflows. Put presets in your global config and reference them with `deezy encode preset <name>`.
+- Use presets for repeatable, shareable workflows. Put presets in your global config and reference them with `deezier encode preset <name>`.
 
 - When running batch jobs, set `--max-parallel` to a conservative value (1-4) and use `--limit-ffmpeg` / `--limit-dee` to avoid saturating systems.
 
@@ -14,9 +14,9 @@ Short, practical guidance to get the most out of DeeZy.
 
 - When converting many files, consider running jobs on a dedicated machine with isolated `--working-dir` to keep logs and batch-results tidy.
 
-- Use `deezy find` and `deezy info` to validate inputs before running large batches.
+- Use `deezier find` and `deezier info` to validate inputs before running large batches.
 
-- Keep `deezy-conf.toml` under version control for reproducible results across machines.
+- Keep `deezier-conf.toml` under version control for reproducible results across machines.
 
 - If you rely on external executables (FFmpeg, DEE, truehdd), set full paths via `--ffmpeg` / `--dee` / `--truehdd` in CI to avoid path resolution issues.
 

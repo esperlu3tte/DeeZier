@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from deezy.track_info.utils import clean_title
+from deezier.track_info.utils import clean_title
 
 
 def test_current_sample_outputs():

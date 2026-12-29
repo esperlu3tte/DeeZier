@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from deezy.utils.file_parser import parse_input_s
+from deezier.utils.file_parser import parse_input_s
 
 
 def setup_test_tree(base: Path):

@@ -1,6 +1,6 @@
 # Configuration
 
-DeeZy uses a TOML-based configuration file (`deezy-conf.toml`) to provide sensible defaults and reusable presets. CLI arguments always override config values.
+DeeZier uses a TOML-based configuration file (`deezier-conf.toml`) to provide sensible defaults and reusable presets. CLI arguments always override config values.
 
 Key sections
 
@@ -12,9 +12,9 @@ Key sections
 Quick commands
 
 ```bash
-deezy config generate
-deezy config info
-deezy --config my-config.toml encode ddp input.mkv
+deezier config generate
+deezier config info
+deezier --config my-config.toml encode ddp input.mkv
 ```
 
 Example snippets

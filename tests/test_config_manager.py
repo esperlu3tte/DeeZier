@@ -5,7 +5,7 @@ from unittest.mock import patch
 import pytest
 import tomlkit
 
-from deezy.config.manager import ConfigManager, get_config_manager
+from deezier.config.manager import ConfigManager, get_config_manager
 
 
 @pytest.fixture(autouse=True)
@@ -64,7 +64,7 @@ class TestConfigManagerLoading:
         cm = ConfigManager()
 
         with pytest.raises(SystemExit) as exc:
-            cm.load_config(Path("/nonexistent/deezy-conf.toml"))
+            cm.load_config(Path("/nonexistent/deezier-conf.toml"))
 
         assert exc.value.code == 1
         assert cm.config == {}
@@ -74,11 +74,11 @@ class TestConfigManagerLoading:
         """Auto-discovery with nothing to find falls back to defaults quietly."""
         monkeypatch.chdir(tmp_path)
         monkeypatch.setattr(
-            "deezy.config.manager.get_default_config_path",
-            lambda: str(tmp_path / "missing" / "deezy-conf.toml"),
+            "deezier.config.manager.get_default_config_path",
+            lambda: str(tmp_path / "missing" / "deezier-conf.toml"),
         )
         monkeypatch.setattr(
-            "deezy.config.manager.WORKING_DIRECTORY", str(tmp_path / "missing")
+            "deezier.config.manager.WORKING_DIRECTORY", str(tmp_path / "missing")
         )
 
         cm = ConfigManager()
@@ -168,6 +168,93 @@ class TestConfigManagerLoading:
         assert "dependencies" in cm.config
 
 
+class TestConfigManagerLegacyNames:
+    """deezier-conf.toml is canonical; deezy-conf.toml is a transitional alias."""
+
+    @staticmethod
+    def _write(path, marker):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        payload = {"default_bitrates": {"ddp": {"stereo": marker}}}
+        path.write_text(tomlkit.dumps(payload), encoding="utf-8")
+
+    @staticmethod
+    def _hide_user_and_exe(monkeypatch, tmp_path):
+        monkeypatch.setattr(
+            "deezier.config.manager.get_default_config_path",
+            lambda: str(tmp_path / "missing-user" / "deezier-conf.toml"),
+        )
+        monkeypatch.setattr(
+            "deezier.config.manager.get_legacy_config_path",
+            lambda: str(tmp_path / "missing-deezy" / "deezy-conf.toml"),
+        )
+        monkeypatch.setattr(
+            "deezier.config.manager.WORKING_DIRECTORY", str(tmp_path / "missing-exe")
+        )
+
+    def test_cwd_prefers_the_new_name(self, tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        self._write(tmp_path / "deezier-conf.toml", 256)
+        self._write(tmp_path / "deezy-conf.toml", 128)
+        self._hide_user_and_exe(monkeypatch, tmp_path)
+
+        cm = ConfigManager()
+        cm.load_config()
+        assert cm.config_path == tmp_path / "deezier-conf.toml"
+        assert cm.config["default_bitrates"]["ddp"]["stereo"] == 256
+
+    def test_cwd_falls_back_to_the_deezy_name(self, tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        self._write(tmp_path / "deezy-conf.toml", 128)
+        self._hide_user_and_exe(monkeypatch, tmp_path)
+
+        cm = ConfigManager()
+        cm.load_config()
+        assert cm.config_path == tmp_path / "deezy-conf.toml"
+        assert cm.config["default_bitrates"]["ddp"]["stereo"] == 128
+
+    def test_folder_order_beats_the_new_name(self, tmp_path, monkeypatch):
+        # a local deezy-conf.toml still outranks a deezier one in the user dir
+        monkeypatch.chdir(tmp_path)
+        self._write(tmp_path / "deezy-conf.toml", 128)
+        self._write(tmp_path / "user" / "deezier-conf.toml", 256)
+        monkeypatch.setattr(
+            "deezier.config.manager.get_default_config_path",
+            lambda: str(tmp_path / "user" / "deezier-conf.toml"),
+        )
+        monkeypatch.setattr(
+            "deezier.config.manager.get_legacy_config_path",
+            lambda: str(tmp_path / "missing-deezy" / "deezy-conf.toml"),
+        )
+        monkeypatch.setattr(
+            "deezier.config.manager.WORKING_DIRECTORY", str(tmp_path / "missing-exe")
+        )
+
+        cm = ConfigManager()
+        cm.load_config()
+        assert cm.config_path == tmp_path / "deezy-conf.toml"
+        assert cm.config["default_bitrates"]["ddp"]["stereo"] == 128
+
+    def test_legacy_user_folder_is_still_read(self, tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        self._write(tmp_path / "old-deezy-dir" / "deezy-conf.toml", 64)
+        monkeypatch.setattr(
+            "deezier.config.manager.get_default_config_path",
+            lambda: str(tmp_path / "missing-user" / "deezier-conf.toml"),
+        )
+        monkeypatch.setattr(
+            "deezier.config.manager.get_legacy_config_path",
+            lambda: str(tmp_path / "old-deezy-dir" / "deezy-conf.toml"),
+        )
+        monkeypatch.setattr(
+            "deezier.config.manager.WORKING_DIRECTORY", str(tmp_path / "missing-exe")
+        )
+
+        cm = ConfigManager()
+        cm.load_config()
+        assert cm.config_path == tmp_path / "old-deezy-dir" / "deezy-conf.toml"
+        assert cm.config["default_bitrates"]["ddp"]["stereo"] == 64
+
+
 class TestConfigManagerGeneration:
     """Test configuration file generation."""
 
@@ -176,9 +263,9 @@ class TestConfigManagerGeneration:
         cm = ConfigManager()
 
         with tempfile.TemporaryDirectory() as temp_dir:
-            output_path = Path(temp_dir) / "deezy-conf.toml"
+            output_path = Path(temp_dir) / "deezier-conf.toml"
 
-            with patch("deezy.config.manager.get_default_config_path") as mock_path:
+            with patch("deezier.config.manager.get_default_config_path") as mock_path:
                 mock_path.return_value = output_path
 
                 result_path = cm.generate_config()
@@ -188,7 +275,7 @@ class TestConfigManagerGeneration:
 
                 # Check that generated file contains expected content
                 content = output_path.read_text()
-                assert "DeeZy Configuration File" in content
+                assert "DeeZier Configuration File" in content
                 assert "[dependencies]" in content
                 assert "[global_defaults]" in content
 
@@ -233,7 +320,7 @@ class TestConfigManagerGeneration:
 
             # Check that file was overwritten
             content = existing_path.read_text()
-            assert "DeeZy Configuration File" in content
+            assert "DeeZier Configuration File" in content
             assert "# old content" not in content
 
         finally:

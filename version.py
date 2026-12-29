@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Version management script for DeeZy releases.
+Version management script for DeeZier releases.
 Updates version in pyproject.toml and creates git tags.
 This maintains pyproject.toml as the single source of truth for version info.
 """
@@ -11,7 +11,7 @@ import re
 import subprocess
 import sys
 
-from deezy.cli import __version__
+from deezier.cli import __version__
 
 
 def get_current_version():
@@ -86,7 +86,7 @@ def create_git_tag(version, push=False):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Manage DeeZy versions and releases")
+    parser = argparse.ArgumentParser(description="Manage DeeZier versions and releases")
     parser.add_argument("--current", action="store_true", help="Show current version")
     parser.add_argument("--set", metavar="VERSION", help="Set new version")
     parser.add_argument(

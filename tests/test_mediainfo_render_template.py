@@ -4,8 +4,8 @@ from typing import cast
 
 from pymediainfo import Track
 
-from deezy.track_info.mediainfo import MediainfoParser
-from deezy.track_info.track_index import TrackIndex
+from deezier.track_info.mediainfo import MediainfoParser
+from deezier.track_info.track_index import TrackIndex
 
 
 def make_parser(tmp_path: Path, filename: str, mi_audio_attrs: dict, guess: dict):

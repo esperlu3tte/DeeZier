@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import time
 
-from deezy.cli.__init__ import execute_encode_command
+from deezier.cli.__init__ import execute_encode_command
 
 
 def _create_files(dirpath: Path, prefix: str, count: int) -> list[Path]:

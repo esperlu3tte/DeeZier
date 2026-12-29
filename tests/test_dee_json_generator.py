@@ -1,22 +1,22 @@
 import json
 from pathlib import Path
 
-from deezy.audio_encoders.dee.json.dee_json_generator import DeeJSONGenerator
-from deezy.enums.ac4 import Ac4EncodingProfile
-from deezy.enums.atmos import AtmosMode, WarpMode
-from deezy.enums.codec_format import CodecFormat
-from deezy.enums.dd import DolbyDigitalChannels
-from deezy.enums.shared import (
+from deezier.audio_encoders.dee.json.dee_json_generator import DeeJSONGenerator
+from deezier.enums.ac4 import Ac4EncodingProfile
+from deezier.enums.atmos import AtmosMode, WarpMode
+from deezier.enums.codec_format import CodecFormat
+from deezier.enums.dd import DolbyDigitalChannels
+from deezier.enums.shared import (
     DDEncodingMode,
     DeeDRC,
     DeeFPS,
     MeteringMode,
     StereoDownmix,
 )
-from deezy.payloads.ac4 import Ac4Payload
-from deezy.payloads.atmos import AtmosPayload
-from deezy.payloads.dd import DDPayload
-from deezy.track_info.track_index import TrackIndex
+from deezier.payloads.ac4 import Ac4Payload
+from deezier.payloads.atmos import AtmosPayload
+from deezier.payloads.dd import DDPayload
+from deezier.track_info.track_index import TrackIndex
 
 
 def make_core_fields(tmp_path: Path, keep_temp: bool) -> dict:

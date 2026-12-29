@@ -3,7 +3,7 @@ name: Bug report
 about: Create a report to help us improve
 title: ''
 labels: bug
-assignees: jessielw
+assignees: esperlu3tte
 
 ---
 
@@ -33,7 +33,7 @@ Add any other context about the problem here.
 
 ### How to properly record logs
 
-`deezy --log-to-file --log-level debug ...`
+`deezier --log-to-file --log-level debug ...`
 
 ```text
    ONLY EDIT LOGS SECTION BY REPLACING THIS LINE OF TEXT HERE WITH YOUR LOGS

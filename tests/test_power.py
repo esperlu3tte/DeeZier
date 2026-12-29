@@ -3,8 +3,8 @@ import subprocess
 
 import pytest
 
-import deezy.cli as cli
-from deezy.utils import power
+import deezier.cli as cli
+from deezier.utils import power
 
 
 class FakeSetter:
@@ -84,7 +84,7 @@ def test_windows_inhibitor_sets_and_restores_execution_state(monkeypatch):
             [
                 "/usr/bin/systemd-inhibit",
                 "--what=sleep",
-                "--who=DeeZy",
+                "--who=DeeZier",
                 "--why=Audio encoding in progress",
                 "--mode=block",
                 "/usr/bin/sleep",

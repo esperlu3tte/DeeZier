@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 from subprocess import run
 
-from deezy.utils.dependencies import get_executable_extension
+from deezier.utils.dependencies import get_executable_extension
 
 
 def get_site_packages() -> Path:
@@ -25,7 +25,7 @@ def build_app():
     pyinstaller_folder.mkdir(exist_ok=True)
 
     # define paths before changing directory
-    deezy_script = Path(Path.cwd() / "deezy.py")
+    deezier_script = Path(Path.cwd() / "deezier.py")
     icon_path = Path(Path.cwd() / "icon" / "icon.ico")
 
     # get guessit deps
@@ -43,13 +43,13 @@ def build_app():
             "run",
             "pyinstaller",
             "-n",
-            "deezy",
+            "deezier",
             "--onefile",
             f"--add-data={babel_fish}:./babelfish",
             f"--add-data={guessit}:./guessit",
             f"--icon={str(icon_path)}",
             "-y",
-            str(deezy_script),
+            str(deezier_script),
         ]
     )
 
@@ -60,7 +60,7 @@ def build_app():
             "run",
             "pyinstaller",
             "-n",
-            "deezy",
+            "deezier",
             "--distpath",
             "bundled_mode",
             "--contents-directory",
@@ -69,7 +69,7 @@ def build_app():
             f"--add-data={guessit}:./guessit",
             f"--icon={str(icon_path)}",
             "-y",
-            str(deezy_script),
+            str(deezier_script),
         ]
     )
 
@@ -77,21 +77,21 @@ def build_app():
     success_msgs = []
 
     # Check onefile build
-    onefile_path = Path("dist") / f"deezy{exe_str}"
+    onefile_path = Path("dist") / f"deezier{exe_str}"
     if onefile_path.is_file() and str(build_job_onefile.returncode) == "0":
         success_msgs.append(f"Onefile build success! Path: {Path.cwd() / onefile_path}")
     else:
         success_msgs.append("Onefile build did not complete successfully")
 
     # Check onedir (bundle) build
-    onedir_path = Path("bundled_mode") / "deezy" / f"deezy{exe_str}"
+    onedir_path = Path("bundled_mode") / "deezier" / f"deezier{exe_str}"
     if onedir_path.is_file() and str(build_job_onedir.returncode) == "0":
         success_msgs.append(f"Bundle build success! Path: {Path.cwd() / onedir_path}")
     else:
         success_msgs.append("Bundle build did not complete successfully")
 
     # change directory back to original directory
-    os.chdir(deezy_script.parent)
+    os.chdir(deezier_script.parent)
 
     return "\n".join(success_msgs)
 

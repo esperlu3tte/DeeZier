@@ -1,6 +1,6 @@
 import argparse
 
-from deezy.cli.utils import apply_config_defaults_to_args
+from deezier.cli.utils import apply_config_defaults_to_args
 
 
 class DummyConfig:

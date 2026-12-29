@@ -1,7 +1,7 @@
 # info
 
 ```text {.scrollable-code-block}
-usage: DeeZy info [-h] INPUT [INPUT ...]
+usage: DeeZier info [-h] INPUT [INPUT ...]
 
 positional arguments:
   INPUT       Input file paths or directories
@@ -13,8 +13,8 @@ options:
 Examples
 
 ```bash
-deezy info input.mkv
-deezy info *.mkv
+deezier info input.mkv
+deezier info *.mkv
 ```
 
 ## Examples
@@ -22,11 +22,11 @@ deezy info *.mkv
 - Inspect a single file:
 
 ```powershell
-deezy info "C:\\media\\song.wav"
+deezier info "C:\\media\\song.wav"
 ```
 
 - Inspect multiple files:
 
 ```powershell
-deezy info "C:\\media\\album\\*"
+deezier info "C:\\media\\album\\*"
 ```

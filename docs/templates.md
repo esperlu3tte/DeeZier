@@ -5,7 +5,7 @@ Use `--output-template` to generate consistent output filenames when `--output` 
 Example
 
 ```
-deezy encode ddp --output-template "{title}_{year}_{stem}_{channels}_{delay}" input.mkv
+deezier encode ddp --output-template "{title}_{year}_{stem}_{channels}_{delay}" input.mkv
 ```
 
 Supported tokens: `{title}`, `{year}`, `{stem}`, `{stem-cleaned}`, `{source}`, `{lang}`, `{channels}`, `{worker}`, `{delay}`, `{opt-delay}`
@@ -22,7 +22,7 @@ Automatically removes any type of **DELAY Nms/s** from the filename when used.
 `Migration Some Random Stuff DELAY 1006ms.flac`
 
 **Example Command:**
-`deezy encode dd --output-template "{stem} {opt-delay}"`
+`deezier encode dd --output-template "{stem} {opt-delay}"`
 
 **Example Output:**
 `Migration Some Random Stuff.ac3`

@@ -1,12 +1,12 @@
 # Temp Management
 
-DeeZy organizes temporary artifacts in a deterministic per-input job folder under the
+DeeZier organizes temporary artifacts in a deterministic per-input job folder under the
 user's platform-specific application data directory by default (this uses
 `platformdirs.user_data_dir()` under the hood). For example:
 
-- Windows (typical): `%APPDATA%\DeeZy\deezy\<job-folder>`
-- Linux (typical): `~/.local/share/deezy/<job-folder>`
-- macOS (typical): `~/Library/Application Support/deezy/<job-folder>`
+- Windows (typical): `%APPDATA%\DeeZier\deezier\<job-folder>`
+- Linux (typical): `~/.local/share/deezier/<job-folder>`
+- macOS (typical): `~/Library/Application Support/deezier/<job-folder>`
 
 Each job gets its own short, deterministic folder (sanitized stem + short hash).
 If you prefer a centralized base, pass `--temp-dir` to place per-input sub-folders under
@@ -15,9 +15,9 @@ your chosen location.
 Commands
 
 ```bash
-deezy temp info
-deezy temp clean --max-age 24
-deezy temp clean --dry-run
+deezier temp info
+deezier temp clean --max-age 24
+deezier temp clean --dry-run
 ```
 
 Options: `--temp-dir`, `--reuse-temp-files`, `--keep-temp`
@@ -40,7 +40,7 @@ Path length and Windows UNC tips
   - Use a shorter `--temp-dir` base located on the same machine as the encoder (e.g. a
     short local path) so per-job folders remain under the Windows path length limits.
   - Use `--keep-temp` so you can inspect the produced temp folder and paths.
-  - Run `deezy temp info` to inspect where DeeZy places job folders on your system.
+  - Run `deezier temp info` to inspect where DeeZier places job folders on your system.
 
 The code creates short job-folder names to reduce path length pressure, but if you still
 hit path-length limitations the explicit `--temp-dir` will be validated and may raise

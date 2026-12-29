@@ -3,11 +3,11 @@ from pathlib import Path
 
 import pytest
 
-from deezy.audio_encoders.dee import base as dee_base
-from deezy.audio_encoders.dee.base import BaseDeeAudioEncoder
-from deezy.exceptions import OutputFileNotFoundError, PathTooLongError
-from deezy.payloads.shared import ChannelBitrates
-from deezy.utils.paths import (
+from deezier.audio_encoders.dee import base as dee_base
+from deezier.audio_encoders.dee.base import BaseDeeAudioEncoder
+from deezier.exceptions import OutputFileNotFoundError, PathTooLongError
+from deezier.payloads.shared import ChannelBitrates
+from deezier.utils.paths import (
     MAX_ARTIFACT_NAME,
     MAX_DEE_PATH,
     artifact_stem,
@@ -62,7 +62,7 @@ def test_artifact_stem_separates_outputs_sharing_a_truncated_prefix():
 def test_long_output_now_fits_under_a_realistic_temp_base(tmp_path: Path):
     # the real-world failure: a GUI-supplied partial output name under a
     # per-user cache directory
-    base = Path(r"C:\Users\someone\AppData\Local\FFmpegAudioEncoder\Cache\deezy-temp")
+    base = Path(r"C:\Users\someone\AppData\Local\FFmpegAudioEncoder\Cache\deezier-temp")
     enc = DummyEncoder(generate_dummy_core_payload())
     file_input = tmp_path / (
         "The.Thing.1982.ARROW.BluRay.1080p.DTS-X.7.1.AVC.HYBRID."

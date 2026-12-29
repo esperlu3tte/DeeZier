@@ -3,9 +3,9 @@ from pathlib import Path
 
 import pytest
 
-from deezy.audio_processors import truehdd as truehdd_mod
-from deezy.enums.atmos import WarpMode
-from deezy.track_info.track_index import TrackIndex
+from deezier.audio_processors import truehdd as truehdd_mod
+from deezier.enums.atmos import WarpMode
+from deezier.track_info.track_index import TrackIndex
 
 
 class FakeProc:

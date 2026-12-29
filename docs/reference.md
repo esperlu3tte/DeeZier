@@ -11,4 +11,4 @@ Output template tokens
 
 - `{title}`, `{year}`, `{stem}`, `{stem-cleaned}`, `{source}`, `{lang}`, `{channels}`, `{worker}`, `{delay}`, `{opt-delay}`
 
-For a full CLI reference, run `deezy encode --help` or `deezy --help` locally to see up-to-date options.
+For a full CLI reference, run `deezier encode --help` or `deezier --help` locally to see up-to-date options.

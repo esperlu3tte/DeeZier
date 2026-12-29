@@ -1,4 +1,4 @@
-from deezy.payloads.shared import CorePayload
+from deezier.payloads.shared import CorePayload
 
 
 def generate_dummy_core_payload() -> CorePayload:

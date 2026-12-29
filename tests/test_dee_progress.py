@@ -1,8 +1,11 @@
-from deezy.audio_processors.dee import (
+import logging
+import sys
+
+from deezier.audio_processors.dee import (
     _parse_dee_execution_summary,
     _process_dee_progress_line,
 )
-from deezy.utils.progress import DEEProgressHandler
+from deezier.utils.progress import DEEProgressHandler, rich_progress_allowed
 
 
 def make_state() -> dict:
@@ -160,7 +163,7 @@ def test_dee_output_that_is_not_text_does_not_abort_the_job():
     raise a UnicodeDecodeError on Windows' default codepage."""
     import sys
 
-    from deezy.audio_processors.dee import process_dee_job
+    from deezier.audio_processors.dee import process_dee_job
 
     # 0x90 and 0x81 are undefined in cp1252; 10 is the newline ending the line
     script = (
@@ -171,3 +174,19 @@ def test_dee_output_that_is_not_text_does_not_abort_the_job():
     assert process_dee_job(
         [sys.executable, "-c", script, "--loglevel", "info"], no_progress_bars=True
     )
+
+
+def test_no_progress_env_flags_force_text_output(monkeypatch):
+    """DEEZIER_NO_PROGRESS was documented but never read; make it work, and
+    keep accepting the transitional DEEZY_NO_PROGRESS spelling."""
+    monkeypatch.setattr(sys.stdout, "isatty", lambda: True)
+    monkeypatch.delenv("DEEZIER_NO_PROGRESS", raising=False)
+    monkeypatch.delenv("DEEZY_NO_PROGRESS", raising=False)
+    assert rich_progress_allowed(logging.INFO, False)
+
+    monkeypatch.setenv("DEEZIER_NO_PROGRESS", "1")
+    assert not rich_progress_allowed(logging.INFO, False)
+
+    monkeypatch.delenv("DEEZIER_NO_PROGRESS")
+    monkeypatch.setenv("DEEZY_NO_PROGRESS", "1")
+    assert not rich_progress_allowed(logging.INFO, False)

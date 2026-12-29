@@ -1,15 +1,15 @@
 # temp
 
-DeeZy temporary folder management commands. By default DeeZy creates per-input
+DeeZier temporary folder management commands. By default DeeZier creates per-input
 job folders under the platform-specific application data directory. Use `--temp-dir`
 to override the base location for per-input sub-folders.
 
 ```text {.scrollable-code-block}
-usage: DeeZy temp [-h] {clean,info} ...
+usage: DeeZier temp [-h] {clean,info} ...
 
 positional arguments:
   {clean,info}
-    clean       Clean DeeZy temp folders
+    clean       Clean DeeZier temp folders
     info        Show temp folder information
 
 options:
@@ -19,8 +19,8 @@ options:
 Examples
 
 ```bash
-deezy temp info
-deezy temp clean --max-age 24
+deezier temp info
+deezier temp clean --max-age 24
 ```
 
 ## Examples
@@ -28,11 +28,11 @@ deezy temp clean --max-age 24
 - Show temp folder information:
 
 ```powershell
-deezy temp info
+deezier temp info
 ```
 
 - Clean temp folders older than 48 hours:
 
 ```powershell
-deezy temp clean --max-age 48
+deezier temp clean --max-age 48
 ```

@@ -2,7 +2,7 @@ import sys
 
 import pytest
 
-from deezy.audio_processors.ffmpeg import (
+from deezier.audio_processors.ffmpeg import (
     MAX_CAPTURED_LINES,
     _capture,
     process_ffmpeg_job,

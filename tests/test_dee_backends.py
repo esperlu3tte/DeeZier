@@ -3,19 +3,19 @@ from pathlib import Path
 
 import pytest
 
-from deezy.audio_encoders.dee.backends import (
+from deezier.audio_encoders.dee.backends import (
     DeeJobFiles,
     LegacyDeeBackend,
     SplitDeeBackend,
     get_dee_backend,
 )
-from deezy.audio_encoders.delay import get_dee_delay
-from deezy.enums.ac4 import Ac4EncodingProfile
-from deezy.enums.atmos import AtmosMode, WarpMode
-from deezy.enums.codec_format import CodecFormat
-from deezy.enums.dd import DolbyDigitalChannels
-from deezy.enums.ddp import DolbyDigitalPlusChannels
-from deezy.enums.shared import (
+from deezier.audio_encoders.delay import get_dee_delay
+from deezier.enums.ac4 import Ac4EncodingProfile
+from deezier.enums.atmos import AtmosMode, WarpMode
+from deezier.enums.codec_format import CodecFormat
+from deezier.enums.dd import DolbyDigitalChannels
+from deezier.enums.ddp import DolbyDigitalPlusChannels
+from deezier.enums.shared import (
     DDEncodingMode,
     DeeDRC,
     DeeFPS,
@@ -23,12 +23,12 @@ from deezy.enums.shared import (
     MeteringMode,
     StereoDownmix,
 )
-from deezy.exceptions import UnsupportedDeeFeatureError
-from deezy.payloads.ac4 import Ac4Payload
-from deezy.payloads.atmos import AtmosPayload
-from deezy.payloads.dd import DDPayload
-from deezy.payloads.ddp import DDPPayload
-from deezy.utils.dependencies import get_executable_extension
+from deezier.exceptions import UnsupportedDeeFeatureError
+from deezier.payloads.ac4 import Ac4Payload
+from deezier.payloads.atmos import AtmosPayload
+from deezier.payloads.dd import DDPayload
+from deezier.payloads.ddp import DDPPayload
+from deezier.utils.dependencies import get_executable_extension
 from tests.test_dee_json_generator import make_core_fields, make_dolby_fields
 
 EXE = get_executable_extension()

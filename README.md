@@ -1,23 +1,25 @@
-# DeeZy
+# DeeZier
 
-[![Build and Release](https://github.com/jessielw/DeeZy/actions/workflows/release.yml/badge.svg)](https://github.com/jessielw/DeeZy/actions/workflows/release.yml) [![Tests](https://github.com/jessielw/DeeZy/actions/workflows/test.yml/badge.svg)](https://github.com/jessielw/DeeZy/actions/workflows/test.yml) [![ruff](https://github.com/jessielw/DeeZy/actions/workflows/ruff.yml/badge.svg?branch=main)](https://github.com/jessielw/DeeZy/actions/workflows/ruff.yml) [![PyPI](https://github.com/jessielw/DeeZy/actions/workflows/publish-pypi.yml/badge.svg)](https://github.com/jessielw/DeeZy/actions/workflows/publish-pypi.yml) ![PyPI - Downloads](https://img.shields.io/pypi/dw/deezy) [![Docs](https://github.com/jessielw/DeeZy/actions/workflows/mkdocs-deploy.yml/badge.svg)](https://github.com/jessielw/DeeZy/actions/workflows/mkdocs-deploy.yml) [![Static Badge](<https://img.shields.io/badge/BuyMeACoffee-BuyMeACoffee?style=plastic&logo=BuyMeACoffee&labelColor=hsl(210%2C%2060%25%2C%2050%25)&color=hsl(210%2C%2060%25%2C%2050%25)>)](https://buymeacoffee.com/jessielwilz) [![Static Badge](<https://img.shields.io/badge/Ko--fi-F16061?style=plastic&logo=Ko-Fi&labelColor=hsl(210%2C%2060%25%2C%2050%25)&color=hsl(210%2C%2060%25%2C%2050%25)>)](https://ko-fi.com/jessielw)
+[![Build and Release](https://github.com/esperlu3tte/DeeZier/actions/workflows/release.yml/badge.svg)](https://github.com/esperlu3tte/DeeZier/actions/workflows/release.yml) [![Tests](https://github.com/esperlu3tte/DeeZier/actions/workflows/test.yml/badge.svg)](https://github.com/esperlu3tte/DeeZier/actions/workflows/test.yml) [![ruff](https://github.com/esperlu3tte/DeeZier/actions/workflows/ruff.yml/badge.svg?branch=main)](https://github.com/esperlu3tte/DeeZier/actions/workflows/ruff.yml) [![Docs](https://github.com/esperlu3tte/DeeZier/actions/workflows/mkdocs-deploy.yml/badge.svg)](https://github.com/esperlu3tte/DeeZier/actions/workflows/mkdocs-deploy.yml) [![Static Badge](<https://img.shields.io/badge/BuyMeACoffee-BuyMeACoffee?style=plastic&logo=BuyMeACoffee&labelColor=hsl(210%2C%2060%25%2C%2050%25)&color=hsl(210%2C%2060%25%2C%2050%25)>)](https://buymeacoffee.com/jessielwilz) [![Static Badge](<https://img.shields.io/badge/Ko--fi-F16061?style=plastic&logo=Ko-Fi&labelColor=hsl(210%2C%2060%25%2C%2050%25)&color=hsl(210%2C%2060%25%2C%2050%25)>)](https://ko-fi.com/jessielw)
 
-DeeZy is a compact CLI for encoding and batch-processing audio into Dolby formats (DD, DDP, DDP-BluRay, Atmos, AC-4).
+> Fork of [DeeZy](https://github.com/jessielw/DeeZy) 1.x driving DEE **>= 5.2 and < 5.7** (the
+> versions compatible with XML-based filters). Ready-made container images live in
+> [DeeZier-docker](https://github.com/esperlu3tte/DeeZier-docker).
 
-- PyPI: https://pypi.org/project/deezy/
+DeeZier is a compact CLI for encoding and batch-processing audio into Dolby formats (DD, DDP, DDP-BluRay, Atmos, AC-4).
 
 ### Note
 
-DeeZy has been tested and works perfectly on DEE **v5.2.0** and **5.2.1** (the single `dee` executable). Later releases ship as standalone per-codec encoders, which DeeZy also supports; see the installation docs for the layout and its limits.
+DeeZier has been tested and works perfectly on DEE **v5.2.0** and **5.2.1** (the single `dee` executable). Later releases ship as standalone per-codec encoders, which DeeZier also supports; see the installation docs for the layout and its limits.
 
 ### Documentation
 
-- Online: https://jessielw.github.io/DeeZy/
+- Online: https://esperlu3tte.github.io/DeeZier/
 
 ### Quick commands
 
-- Show version: `deezy --version`
-- Encode with smart defaults: `deezy encode ddp input.mkv`
+- Show version: `deezier --version`
+- Encode with smart defaults: `deezier encode ddp input.mkv`
 
 ### Notes
 
@@ -26,7 +28,7 @@ DeeZy has been tested and works perfectly on DEE **v5.2.0** and **5.2.1** (the s
 
 ### Support
 
-Love DeeZy? Fuel the project with a coffee! Small donations keep development brewing — genuinely appreciated.
+Love DeeZier? Fuel the project with a coffee! Small donations keep development brewing — genuinely appreciated.
 
 [!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/jessielwilz)
 [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/jessielw)

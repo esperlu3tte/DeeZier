@@ -1,7 +1,7 @@
-# deezy encode dd
+# deezier encode dd
 
 ```text {.scrollable-code-block}
-usage: DeeZy encode dd [-h] [--ffmpeg FFMPEG] [--truehdd TRUEHDD] [--dee DEE]
+usage: DeeZier encode dd [-h] [--ffmpeg FFMPEG] [--truehdd TRUEHDD] [--dee DEE]
                        [--track-index TRACK_INDEX] [--delay DELAY]
                        [--keep-temp] [--reuse-temp-files]
                        [--temp-dir TEMP_DIR] [--output OUTPUT]
@@ -64,13 +64,13 @@ options:
   --jitter-ms, JITTER_MS
        Maximum random jitter in milliseconds to apply before heavy phases (FFmpeg/DEE/truehdd). Helps avoid synchronization spikes when running parallel jobs. Default 0 (disabled).
   --allow-sleep
-       Allow the system to sleep while encoding. By default, DeeZy prevents automatic system sleep without keeping the display on.
+       Allow the system to sleep while encoding. By default, DeeZier prevents automatic system sleep without keeping the display on.
   --max-logs, N
        Maximum number of log files to keep in the working logs directory for this run. Overrides config value if provided. Use 0 to keep none.
   --max-batch-results, N
        Maximum number of batch-results JSON files to keep in the working batch-results directory for this run. Overrides config value if provided. Use 0 to keep none.
   --working-dir, WORKING_DIR
-       Directory to use for DeeZy working files (logs and batch-results). Overrides config/default. If not set, uses the workspace beside the executable.
+       Directory to use for DeeZier working files (logs and batch-results). Overrides config/default. If not set, uses the workspace beside the executable.
   --batch-summary-output
        Enable batch processing results summary (JSON format). Results will be saved to a 'batch-results' folder next to the executable by default.
   --batch-output-dir, BATCH_OUTPUT_DIR
@@ -130,17 +130,17 @@ options:
 - Encode a single WAV to DD with a specified delay (milliseconds):
 
 ```bash
-deezy encode dd --delay=150ms "C:/media/album/*.mkv"
+deezier encode dd --delay=150ms "C:/media/album/*.mkv"
 ```
 
 - Reuse extracted temporary files (fast when rerunning):
 
 ```bash
-deezy encode dd --reuse-temp-files "C:/media/album/*.mkv"
+deezier encode dd --reuse-temp-files "C:/media/album/*.mkv"
 ```
 
 - Limit FFmpeg concurrency separate from DEE:
 
 ```bash
-deezy encode dd --max-parallel 4 --limit-ffmpeg 2 --batch-summary-output "C:/media/album/*.mkv"
+deezier encode dd --max-parallel 4 --limit-ffmpeg 2 --batch-summary-output "C:/media/album/*.mkv"
 ```

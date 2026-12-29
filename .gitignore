@@ -12,15 +12,22 @@ packages/github_token.py
 *.db
 /pyinstaller_build
 .vscode/
-deezy.code-workspace
+deezier.code-workspace
 test.py
 custom-pyinstaller/
-deezy.egg-info
-deezy-conf.toml
+deezier.egg-info
+deezier-conf.toml
 .pypirc
-deezy_work/
+deezier_work/
 .ruff_cache/
 site/
 
 # only used for formatting md etc
 node_modules/
+
+# legacy DeeZy names, transitional aliases kept until the
+# DeeZier-docker repo switches to the new names
+deezy-conf.toml
+deezy.code-workspace
+deezy_work/
+deezy.egg-info

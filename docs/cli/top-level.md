@@ -1,7 +1,7 @@
-# DeeZy CLI (Top-level)
+# DeeZier CLI (Top-level)
 
 ```text {.scrollable-code-block}
-usage: DeeZy [-h] [--version] [--config CONFIG_FILE]
+usage: DeeZier [-h] [--version] [--config CONFIG_FILE]
              [--log-level {critical,error,warning,info,debug}] [--log-to-file] [--no-progress-bars]
              {encode,find,info,config,temp} ...
 
@@ -16,7 +16,7 @@ positional arguments:
 options:
   -h, --help            show this help message and exit
   --version             show program's version number and exit
-  --config CONFIG_FILE  Path to configuration file (default: deezy-conf.toml beside executable)
+  --config CONFIG_FILE  Path to configuration file (default: deezier-conf.toml beside executable)
   --log-level {critical,error,warning,info,debug}
                         Sets the log level (defaults to INFO).
   --log-to-file         Write log to file (defaults to input path with suffix of .log).
@@ -30,17 +30,17 @@ Use the subcommand pages for per-command flags and examples.
 - Encode a single file to Dolby Digital (DD):
 
 ```bash
-deezy encode dd "C:/media/song.wav"
+deezier encode dd "C:/media/song.wav"
 ```
 
 - Encode a folder in parallel with 3 workers and write a batch summary JSON:
 
 ```bash
-deezy encode ddp "C:/media/album/" --max-parallel 3 --batch-summary-output --batch-output-dir "C:/out/batch/*wav"
+deezier encode ddp "C:/media/album/" --max-parallel 3 --batch-summary-output --batch-output-dir "C:/out/batch/*wav"
 ```
 
 - Use a preset named "web-128":
 
 ```bash
-deezy encode preset web-128 "C:/media/track1.wav"
+deezier encode preset web-128 "C:/media/track1.wav"
 ```

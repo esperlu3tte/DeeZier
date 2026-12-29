@@ -4,12 +4,12 @@ on:
   push:
     branches: [main]
     paths:
-      - "deezy/**"
+      - "deezier/**"
       - "cli/**"
   pull_request:
     branches: [main]
     paths:
-      - "deezy/**"
+      - "deezier/**"
       - "cli/**"
 
 jobs:
@@ -42,7 +42,7 @@ jobs:
         run: uv run ruff check .
 
       - name: Run tests with pytest
-        run: uv run pytest --cov=deezy --cov-report=xml
+        run: uv run pytest --cov=deezier --cov-report=xml
         env:
           PYTHONPATH: ${{ github.workspace }}
 

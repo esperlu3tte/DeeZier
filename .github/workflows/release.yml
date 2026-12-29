@@ -26,24 +26,24 @@ jobs:
         include:
           - os: ubuntu-22.04
             platform: linux
-            executable: deezy
-            artifact_name: deezy-linux-x64
+            executable: deezier
+            artifact_name: deezier-linux-x64
           - os: ubuntu-22.04-arm
             platform: linux-arm64
-            executable: deezy
-            artifact_name: deezy-linux-arm64
+            executable: deezier
+            artifact_name: deezier-linux-arm64
           - os: macos-15-intel
             platform: macos
-            executable: deezy
-            artifact_name: deezy-macos-x64
+            executable: deezier
+            artifact_name: deezier-macos-x64
           - os: macos-15
             platform: macos-arm64
-            executable: deezy
-            artifact_name: deezy-macos-arm64
+            executable: deezier
+            artifact_name: deezier-macos-arm64
           - os: windows-latest
             platform: windows
-            executable: deezy.exe
-            artifact_name: deezy-windows-x64.exe
+            executable: deezier.exe
+            artifact_name: deezier-windows-x64.exe
 
     steps:
       - name: Checkout code
@@ -89,14 +89,14 @@ jobs:
         run: |
           if [ "${{ matrix.platform }}" == "windows" ]; then
             ls -la pyinstaller_build/dist/
-            if [ ! -f "pyinstaller_build/dist/deezy.exe" ]; then
-              echo "Build failed: deezy.exe not found"
+            if [ ! -f "pyinstaller_build/dist/deezier.exe" ]; then
+              echo "Build failed: deezier.exe not found"
               exit 1
             fi
           else
             ls -la pyinstaller_build/dist/
-            if [ ! -f "pyinstaller_build/dist/deezy" ]; then
-              echo "Build failed: deezy executable not found"
+            if [ ! -f "pyinstaller_build/dist/deezier" ]; then
+              echo "Build failed: deezier executable not found"
               exit 1
             fi
           fi
@@ -106,18 +106,18 @@ jobs:
         shell: pwsh
         run: |
           cd pyinstaller_build/dist/
-          Compress-Archive -Path deezy.exe -DestinationPath ../../${{ matrix.artifact_name }}.zip -CompressionLevel Optimal
+          Compress-Archive -Path deezier.exe -DestinationPath ../../${{ matrix.artifact_name }}.zip -CompressionLevel Optimal
           cd ../..
-          Compress-Archive -Path pyinstaller_build/bundled_mode/deezy/* -DestinationPath bundle-${{ matrix.artifact_name }}.zip -CompressionLevel Optimal
+          Compress-Archive -Path pyinstaller_build/bundled_mode/deezier/* -DestinationPath bundle-${{ matrix.artifact_name }}.zip -CompressionLevel Optimal
 
       - name: Create ZIP archive (Unix)
         if: matrix.platform != 'windows'
         shell: bash
         run: |
           cd pyinstaller_build/dist/
-          zip -9 ../../${{ matrix.artifact_name }}.zip deezy
+          zip -9 ../../${{ matrix.artifact_name }}.zip deezier
           cd ../..
-          cd pyinstaller_build/bundled_mode/deezy/
+          cd pyinstaller_build/bundled_mode/deezier/
           zip -r ../../../bundle-${{ matrix.artifact_name }}.zip .
 
       - name: Upload build artifact (onefile)
@@ -161,70 +161,70 @@ jobs:
 
           echo "=== Uploading Linux x64 ZIP ==="
           gh release upload "$RELEASE_TAG" \
-            ./deezy-linux-x64/deezy-linux-x64.zip \
+            ./deezier-linux-x64/deezier-linux-x64.zip \
             --repo ${{ github.repository }} \
             --clobber
           echo "✅ Linux x64 ZIP uploaded successfully"
 
           echo "=== Uploading Linux arm64 ZIP ==="
           gh release upload "$RELEASE_TAG" \
-            ./deezy-linux-arm64/deezy-linux-arm64.zip \
+            ./deezier-linux-arm64/deezier-linux-arm64.zip \
             --repo ${{ github.repository }} \
             --clobber || echo "Warning: linux-arm64 zip not found or upload failed"
           echo "✅ Linux arm64 ZIP uploaded"
 
           echo "=== Uploading Linux x64 Bundle ZIP ==="
           gh release upload "$RELEASE_TAG" \
-            ./bundle-deezy-linux-x64/bundle-deezy-linux-x64.zip \
+            ./bundle-deezier-linux-x64/bundle-deezier-linux-x64.zip \
             --repo ${{ github.repository }} \
             --clobber || echo "Warning: linux x64 bundle not found or upload failed"
           echo "✅ Linux x64 Bundle ZIP uploaded"
 
           echo "=== Uploading Linux arm64 Bundle ZIP ==="
           gh release upload "$RELEASE_TAG" \
-            ./bundle-deezy-linux-arm64/bundle-deezy-linux-arm64.zip \
+            ./bundle-deezier-linux-arm64/bundle-deezier-linux-arm64.zip \
             --repo ${{ github.repository }} \
             --clobber || echo "Warning: linux arm64 bundle not found or upload failed"
           echo "✅ Linux arm64 Bundle ZIP uploaded"
 
           echo "=== Uploading macOS x64 ZIP ==="
           gh release upload "$RELEASE_TAG" \
-            ./deezy-macos-x64/deezy-macos-x64.zip \
+            ./deezier-macos-x64/deezier-macos-x64.zip \
             --repo ${{ github.repository }} \
             --clobber || echo "Warning: macos-x64 zip not found or upload failed"
           echo "✅ macOS x64 ZIP uploaded"
 
           echo "=== Uploading macOS arm64 ZIP ==="
           gh release upload "$RELEASE_TAG" \
-            ./deezy-macos-arm64/deezy-macos-arm64.zip \
+            ./deezier-macos-arm64/deezier-macos-arm64.zip \
             --repo ${{ github.repository }} \
             --clobber || echo "Warning: macos-arm64 zip not found or upload failed"
           echo "✅ macOS arm64 ZIP uploaded"
 
           echo "=== Uploading macOS x64 Bundle ZIP ==="
           gh release upload "$RELEASE_TAG" \
-            ./bundle-deezy-macos-x64/bundle-deezy-macos-x64.zip \
+            ./bundle-deezier-macos-x64/bundle-deezier-macos-x64.zip \
             --repo ${{ github.repository }} \
             --clobber || echo "Warning: macos x64 bundle not found or upload failed"
           echo "✅ macOS x64 Bundle ZIP uploaded"
 
           echo "=== Uploading macOS arm64 Bundle ZIP ==="
           gh release upload "$RELEASE_TAG" \
-            ./bundle-deezy-macos-arm64/bundle-deezy-macos-arm64.zip \
+            ./bundle-deezier-macos-arm64/bundle-deezier-macos-arm64.zip \
             --repo ${{ github.repository }} \
             --clobber || echo "Warning: macos arm64 bundle not found or upload failed"
           echo "✅ macOS arm64 Bundle ZIP uploaded"
 
           echo "=== Uploading Windows ZIP ==="
           gh release upload "$RELEASE_TAG" \
-            ./deezy-windows-x64.exe/deezy-windows-x64.exe.zip \
+            ./deezier-windows-x64.exe/deezier-windows-x64.exe.zip \
             --repo ${{ github.repository }} \
             --clobber || echo "Warning: windows zip not found or upload failed"
           echo "✅ Windows ZIP uploaded"
 
           echo "=== Uploading Windows Bundle ZIP ==="
           gh release upload "$RELEASE_TAG" \
-            ./bundle-deezy-windows-x64.exe/bundle-deezy-windows-x64.exe.zip \
+            ./bundle-deezier-windows-x64.exe/bundle-deezier-windows-x64.exe.zip \
             --repo ${{ github.repository }} \
             --clobber || echo "Warning: windows bundle not found or upload failed"
           echo "✅ Windows Bundle ZIP uploaded"

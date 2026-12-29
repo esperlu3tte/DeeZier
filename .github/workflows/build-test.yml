@@ -17,19 +17,19 @@ jobs:
         include:
           - os: ubuntu-22.04
             platform: linux
-            executable: deezy
+            executable: deezier
           - os: ubuntu-22.04-arm
             platform: linux-arm64
-            executable: deezy
+            executable: deezier
           - os: macos-15-intel
             platform: macos
-            executable: deezy
+            executable: deezier
           - os: macos-15
             platform: macos-arm64
-            executable: deezy
+            executable: deezier
           - os: windows-latest
             platform: windows
-            executable: deezy.exe
+            executable: deezier.exe
 
     steps:
       - name: Check if platform should be built
@@ -93,20 +93,20 @@ jobs:
         run: |
           cd pyinstaller_build/dist/
           if [ "${{ matrix.platform }}" == "windows" ]; then
-            ./deezy.exe --help
+            ./deezier.exe --help
           else
-            ./deezy --help
+            ./deezier --help
           fi
 
       - name: Test executable Onedir
         if: steps.should_build.outputs.should_build == 'true'
         shell: bash
         run: |
-          cd pyinstaller_build/bundled_mode/deezy/
+          cd pyinstaller_build/bundled_mode/deezier/
           if [ "${{ matrix.platform }}" == "windows" ]; then
-            ./deezy.exe --help
+            ./deezier.exe --help
           else
-            ./deezy --help
+            ./deezier --help
           fi
 
       - name: Create test ZIP archive (Windows)
@@ -114,18 +114,18 @@ jobs:
         shell: pwsh
         run: |
           cd pyinstaller_build/dist/
-          Compress-Archive -Path deezy.exe -DestinationPath ../../test-build-${{ matrix.platform }}.zip -CompressionLevel Optimal
+          Compress-Archive -Path deezier.exe -DestinationPath ../../test-build-${{ matrix.platform }}.zip -CompressionLevel Optimal
           cd ../..
-          Compress-Archive -Path pyinstaller_build/bundled_mode/deezy/* -DestinationPath test-bundle-${{ matrix.platform }}.zip -CompressionLevel Optimal
+          Compress-Archive -Path pyinstaller_build/bundled_mode/deezier/* -DestinationPath test-bundle-${{ matrix.platform }}.zip -CompressionLevel Optimal
 
       - name: Create test ZIP archive (Unix)
         if: steps.should_build.outputs.should_build == 'true' && matrix.platform != 'windows'
         shell: bash
         run: |
           cd pyinstaller_build/dist/
-          zip -9 ../../test-build-${{ matrix.platform }}.zip deezy
+          zip -9 ../../test-build-${{ matrix.platform }}.zip deezier
           cd ../..
-          cd pyinstaller_build/bundled_mode/deezy/
+          cd pyinstaller_build/bundled_mode/deezier/
           zip -r ../../../test-bundle-${{ matrix.platform }}.zip .
 
       - name: Upload test artifact (onefile)

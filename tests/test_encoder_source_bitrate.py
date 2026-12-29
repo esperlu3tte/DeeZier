@@ -3,11 +3,11 @@ from typing import cast
 
 from pymediainfo import Track
 
-from deezy.audio_encoders.dee.base import BaseDeeAudioEncoder
-from deezy.config.manager import ConfigManager
-from deezy.enums.codec_format import CodecFormat
-from deezy.payloads.shared import ChannelBitrates
-from deezy.track_info.audio_track_info import AudioTrackInfo
+from deezier.audio_encoders.dee.base import BaseDeeAudioEncoder
+from deezier.config.manager import ConfigManager
+from deezier.enums.codec_format import CodecFormat
+from deezier.payloads.shared import ChannelBitrates
+from deezier.track_info.audio_track_info import AudioTrackInfo
 from tests.utils.payload_helpers import generate_dummy_core_payload
 
 

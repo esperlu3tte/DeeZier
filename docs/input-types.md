@@ -13,13 +13,13 @@ Multiple files and glob patterns are supported.
 ### Single Input
 
 ```bash
-deezy encode ddp "/media/input one.mkv"
+deezier encode ddp "/media/input one.mkv"
 ```
 
 ### Multiple Input
 
 ```bash
-deezy encode ddp input1.mkv "/media/input 2.mp4" input3.aac
+deezier encode ddp input1.mkv "/media/input 2.mp4" input3.aac
 ```
 
 ### Glob Patterns
@@ -29,7 +29,7 @@ deezy encode ddp input1.mkv "/media/input 2.mp4" input3.aac
 Iterate a single folder for **mkv** files.
 
 ```bash
-deezy encode dd "/media/path one/*.mkv"
+deezier encode dd "/media/path one/*.mkv"
 ```
 
 ##### Recursive Input (Multiple Folders)
@@ -37,7 +37,7 @@ deezy encode dd "/media/path one/*.mkv"
 Iterate multiple folders for **aac** files.
 
 ```bash
-deezy encode dd "/media/path two/**/*.aac"
+deezier encode dd "/media/path two/**/*.aac"
 
 ```
 
@@ -46,6 +46,6 @@ deezy encode dd "/media/path two/**/*.aac"
 Iterate two different directories for media files files.
 
 ```bash
-deezy encode dd "/media/path two/**/*.aac" "/media/path three/**/*.mkv"
+deezier encode dd "/media/path two/**/*.aac" "/media/path three/**/*.mkv"
 
 ```

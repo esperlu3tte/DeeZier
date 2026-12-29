@@ -1,5 +1,5 @@
 [project]
-name = "deezy"
+name = "deezier"
 version = "1.5.0"
 description = "Dolby Encoding Engine Wrapper"
 readme = "README.md"
@@ -14,7 +14,7 @@ dependencies = [
     "guessit>=4.4.0",
     "unidecode>=1.4.0",
 ]
-authors = [{ name = "jessielw" }]
+authors = [{ name = "jessielw" }, { name = "Esperlu3tte" }]
 license = { file = "LICENSE" }
 keywords = ["audio", "dolby", "encoding", "dee", "ddp", "atmos", "ac4"]
 classifiers = [
@@ -28,7 +28,7 @@ classifiers = [
     "Topic :: Multimedia :: Sound/Audio",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
-urls = { "Source" = "https://github.com/jessielw/deezy", "Tracker" = "https://github.com/jessielw/DeeZy/issues" }
+urls = { "Source" = "https://github.com/esperlu3tte/deezier", "Tracker" = "https://github.com/esperlu3tte/DeeZier/issues" }
 
 [project.optional-dependencies]
 test = ["pytest", "pytest-cov"]
@@ -41,14 +41,17 @@ docs = [
 ]
 
 [project.scripts]
-deezy = "deezy.__main__:main"
+deezier = "deezier.__main__:main"
+# transitional alias for DeeZy-era commands, kept until DeeZier-docker
+# switches its entrypoint to the new name
+deezy = "deezier.__main__:main"
 
 [tool.setuptools.package-data]
-"deezy" = ["config/*.py", "config/*.toml", "icon/*", "example_json_flows/*"]
+"deezier" = ["config/*.py", "config/*.toml", "icon/*", "example_json_flows/*"]
 
 [tool.ruff]
 line-length = 88
-include = ["deezy.py", "version.py", "cli/*.py", "deezy/**/*.py", "tests/*.py"]
+include = ["deezier.py", "version.py", "cli/*.py", "deezier/**/*.py", "tests/*.py"]
 
 [tool.ruff.lint]
 select = ["F", "I", "UP", "B", "S", "RUF100"]
@@ -57,9 +60,9 @@ select = ["F", "I", "UP", "B", "S", "RUF100"]
 # Pytest assertions and fixed fixture paths are normal test constructs.
 "tests/**/*.py" = ["S101", "S108"]
 # These modules are process wrappers; arguments are passed as lists with shell=False.
-"deezy/audio_processors/dee.py" = ["S603"]
-"deezy/audio_processors/ffmpeg.py" = ["S603"]
-"deezy/audio_processors/truehdd.py" = ["S603"]
+"deezier/audio_processors/dee.py" = ["S603"]
+"deezier/audio_processors/ffmpeg.py" = ["S603"]
+"deezier/audio_processors/truehdd.py" = ["S603"]
 # This developer-only release utility deliberately invokes uv and git from PATH.
 "version.py" = ["S603", "S607"]
 
@@ -68,7 +71,7 @@ combine-as-imports = true
 force-sort-within-sections = true
 
 [tool.basedpyright]
-include = ["deezy"]
+include = ["deezier"]
 typeCheckingMode = "standard"
 
 [build-system]
@@ -77,7 +80,7 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["deezy*"]
+include = ["deezier*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
