@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] - 2026-12-29
+
+First release under the **DeeZier** name: a fork of DeeZy 1.x that keeps
+driving DEE >= 5.2 and < 5.7, the versions with XML-based filters. Encoding
+behaviour is unchanged from 1.5.0; this release is the rename and its
+compatibility shims.
+
+### Changed
+
+- The project and its package are renamed DeeZier: the command is now
+  `deezier`, the config file `deezier-conf.toml`, its user folder `deezier`,
+  and the executables `deezier.*`. The DeeZy-era spellings — the `deezy`
+  command, `DEEZY_NO_PROGRESS`, and `deezy-conf.toml` (including the old
+  `deezy` user folder) — keep working as transitional aliases until the
+  DeeZier-docker images switch, then they will be dropped.
+- Config discovery tries `deezier-conf.toml` first in each folder (working
+  directory, user config dir, beside the executable) and falls back to
+  `deezy-conf.toml`, logging an info line when it loads a legacy file.
+
+### Fixed
+
+- `DEEZY_NO_PROGRESS` was documented but never read; `DEEZIER_NO_PROGRESS`
+  (and the transitional alias) now actually force the simple text progress.
+
 ## [1.5.0] - 2026-11-07
 
 ### Added
