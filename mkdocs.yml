@@ -1,5 +1,8 @@
 site_name: DeeZier Documentation
 site_description: Portable audio encoding built around the Dolby Encoding Engine
+site_url: https://esperlu3tte.github.io/DeeZier/
+repo_url: https://github.com/esperlu3tte/DeeZier
+repo_name: DeeZier
 use_directory_urls: false
 
 nav:
