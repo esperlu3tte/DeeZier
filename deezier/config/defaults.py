@@ -224,7 +224,7 @@ def get_legacy_config_path() -> Path:
     """Get the DeeZy-era user config path, kept as a transitional alias.
 
     DeeZier still reads deezy-conf.toml in the folder DeeZy used (e.g.
-    %LOCALAPPDATA%\deezy\deezy-conf.toml on Windows, ~/.config/deezy on
+    %LOCALAPPDATA\\deezy\\deezy-conf.toml on Windows, ~/.config/deezy on
     Unix) until those setups are renamed to the deezier spelling.
     """
     base = Path(user_config_dir("deezy"))
