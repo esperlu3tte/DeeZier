@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.1] - 2027-01-02
+
+Maintenance patch on top of 1.6.0: one docstring fix, no behaviour change.
+
+### Fixed
+
+- The docstring of `get_legacy_config_path` used single backslashes in its
+  Windows path example; Python 3.12 and later read them as an invalid escape
+  sequence and print a `SyntaxWarning` on stderr before DeeZier says a word.
+  The backslashes are doubled, and a test compiles every module with warnings
+  turned into errors so the mistake cannot come back quietly.
+
+### Chores
+
+- Removed upstream's funding links.
+- Changed macos-latest runner to macos-15 in tests.
+
 ## [1.6.0] - 2026-12-29
 
 First release under the **DeeZier** name: a fork of DeeZy 1.x that keeps

@@ -54,7 +54,7 @@ from deezier.utils.power import SleepInhibitor
 from deezier.utils.progress import has_shared_progress, shared_progress_display
 from deezier.utils.utils import WORKING_DIRECTORY
 
-__version__ = "1.6.0"
+__version__ = "1.6.1"
 program_name = "DeeZier"
 
 
