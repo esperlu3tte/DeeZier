@@ -1,6 +1,6 @@
 # Installation
 
-DeeZier is distributed as a portable executable and via PyPI. Pick the option that fits your workflow.
+DeeZier ships as a portable executable from the GitHub releases.
 
 Bundled vs Standalone
 
@@ -54,19 +54,20 @@ The options marked "No" for the single `dee` stop with a message when used with 
 
 Data rates also differ slightly, so DeeZier adjusts a requested rate to the nearest one the split encoder accepts (and says so): AC-4 takes 64, 96, 128, 144, 256 and 320 kbps, and streaming Atmos does not take 512 kbps.
 
-3. Install via pipx (Python-based install to get the `deezier` CLI shim):
+3. From the repository: clone it and install the package in editable mode, so
+   the `deezier` command comes from your own checkout:
 
 ```powershell
-pipx install deezier
+git clone https://github.com/esperlu3tte/DeeZier.git
+cd DeeZier
+python -m venv .venv
+.venv\Scripts\activate        # Linux/macOS: source .venv/bin/activate
+python -m pip install -e .
 ```
 
-Development install (editable):
-
-```powershell
-pipx install --editable .
-# or
-pipx install --spec .
-```
+The repository also carries a uv lockfile: `uv sync --all-extras` sets up the
+virtual environment and `uv run deezier --version` then runs the tool without
+naming a python binary.
 
 Dependencies
 
