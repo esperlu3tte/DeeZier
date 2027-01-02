@@ -26,24 +26,22 @@ jobs:
         include:
           - os: ubuntu-22.04
             platform: linux
-            executable: deezier
             artifact_name: deezier-linux-x64
           - os: ubuntu-22.04-arm
-            platform: linux-arm64
-            executable: deezier
+            platform: linux
             artifact_name: deezier-linux-arm64
           - os: macos-15-intel
             platform: macos
-            executable: deezier
             artifact_name: deezier-macos-x64
-          - os: macos-15
-            platform: macos-arm64
-            executable: deezier
+          - os: macos-15-xlarge
+            platform: macos
             artifact_name: deezier-macos-arm64
           - os: windows-latest
             platform: windows
-            executable: deezier.exe
-            artifact_name: deezier-windows-x64.exe
+            artifact_name: deezier-windows-x64
+          - os: windows-11-arm
+            platform: windows
+            artifact_name: deezier-windows-arm64
 
     steps:
       - name: Checkout code
@@ -217,16 +215,30 @@ jobs:
 
           echo "=== Uploading Windows ZIP ==="
           gh release upload "$RELEASE_TAG" \
-            ./deezier-windows-x64.exe/deezier-windows-x64.exe.zip \
+            ./deezier-windows-x64/deezier-windows-x64.zip \
             --repo ${{ github.repository }} \
-            --clobber || echo "Warning: windows zip not found or upload failed"
+            --clobber || echo "Warning: windows x64 zip not found or upload failed"
           echo "✅ Windows ZIP uploaded"
 
           echo "=== Uploading Windows Bundle ZIP ==="
           gh release upload "$RELEASE_TAG" \
-            ./bundle-deezier-windows-x64.exe/bundle-deezier-windows-x64.exe.zip \
+            ./bundle-deezier-windows-x64/bundle-deezier-windows-x64.zip \
             --repo ${{ github.repository }} \
-            --clobber || echo "Warning: windows bundle not found or upload failed"
+            --clobber || echo "Warning: windows x64 bundle not found or upload failed"
+          echo "✅ Windows Bundle ZIP uploaded"
+
+          echo "=== Uploading Windows ZIP ==="
+          gh release upload "$RELEASE_TAG" \
+            ./deezier-windows-arm64/deezier-windows-arm64.zip \
+            --repo ${{ github.repository }} \
+            --clobber || echo "Warning: windows arm64 zip not found or upload failed"
+          echo "✅ Windows ZIP uploaded"
+
+          echo "=== Uploading Windows Bundle ZIP ==="
+          gh release upload "$RELEASE_TAG" \
+            ./bundle-deezier-windows-arm64/bundle-deezier-windows-arm64.zip \
+            --repo ${{ github.repository }} \
+            --clobber || echo "Warning: windows arm64 bundle not found or upload failed"
           echo "✅ Windows Bundle ZIP uploaded"
 
           echo "🎉 All ZIP archives uploaded successfully!"
