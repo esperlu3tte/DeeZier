@@ -1,10 +1,9 @@
 # DeeZier
 
-[![Build and Release](https://github.com/esperlu3tte/DeeZier/actions/workflows/release.yml/badge.svg)](https://github.com/esperlu3tte/DeeZier/actions/workflows/release.yml) [![Tests](https://github.com/esperlu3tte/DeeZier/actions/workflows/test.yml/badge.svg)](https://github.com/esperlu3tte/DeeZier/actions/workflows/test.yml) [![ruff](https://github.com/esperlu3tte/DeeZier/actions/workflows/ruff.yml/badge.svg?branch=main)](https://github.com/esperlu3tte/DeeZier/actions/workflows/ruff.yml) [![Docs](https://github.com/esperlu3tte/DeeZier/actions/workflows/mkdocs-deploy.yml/badge.svg)](https://github.com/esperlu3tte/DeeZier/actions/workflows/mkdocs-deploy.yml) [![Static Badge](<https://img.shields.io/badge/BuyMeACoffee-BuyMeACoffee?style=plastic&logo=BuyMeACoffee&labelColor=hsl(210%2C%2060%25%2C%2050%25)&color=hsl(210%2C%2060%25%2C%2050%25)>)](https://buymeacoffee.com/jessielwilz) [![Static Badge](<https://img.shields.io/badge/Ko--fi-F16061?style=plastic&logo=Ko-Fi&labelColor=hsl(210%2C%2060%25%2C%2050%25)&color=hsl(210%2C%2060%25%2C%2050%25)>)](https://ko-fi.com/jessielw)
+[![Build and Release](https://github.com/esperlu3tte/DeeZier/actions/workflows/release.yml/badge.svg)](https://github.com/esperlu3tte/DeeZier/actions/workflows/release.yml) [![Tests](https://github.com/esperlu3tte/DeeZier/actions/workflows/test.yml/badge.svg)](https://github.com/esperlu3tte/DeeZier/actions/workflows/test.yml) [![ruff](https://github.com/esperlu3tte/DeeZier/actions/workflows/ruff.yml/badge.svg?branch=main)](https://github.com/esperlu3tte/DeeZier/actions/workflows/ruff.yml) [![Docs](https://github.com/esperlu3tte/DeeZier/actions/workflows/mkdocs-deploy.yml/badge.svg)](https://github.com/esperlu3tte/DeeZier/actions/workflows/mkdocs-deploy.yml)
 
-> Fork of [DeeZy](https://github.com/jessielw/DeeZy) 1.x driving DEE **>= 5.2 and < 5.7** (the
-> versions compatible with XML-based filters). Ready-made container images live in
-> [DeeZier-docker](https://github.com/esperlu3tte/DeeZier-docker).
+> Fork of [DeeZy](https://github.com/jessielw/DeeZy) 1.x driving DEE **>= 5.2 and < 5.7** (the versions compatible with XML-based filters).
+> Ready-made container images live in [DeeZier-docker](https://github.com/esperlu3tte/DeeZier-docker).
 
 DeeZier is a compact CLI for encoding and batch-processing audio into Dolby formats (DD, DDP, DDP-BluRay, Atmos, AC-4).
 
@@ -26,9 +25,3 @@ DeeZier has been tested and works perfectly on DEE **v5.2.0** and **5.2.1** (the
 - Docs source: `docs/` — the MkDocs site contains installation, configuration, presets, and a full CLI reference.
 - Project metadata and build configuration are in `pyproject.toml`.
 
-### Support
-
-Love DeeZier? Fuel the project with a coffee! Small donations keep development brewing — genuinely appreciated.
-
-[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/jessielwilz)
-[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/jessielw)
